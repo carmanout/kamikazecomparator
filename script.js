@@ -20,7 +20,7 @@ const comparePhrases = [
 function normalizeName(value) {
     return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
-
+ 
 const scryfallCache = new Map();
 
 function getRandomPhrase(list) {
