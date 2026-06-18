@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTG Deck Comparator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MTG Deck Comparator</h1>
+            <p>Compara tu mazo de Moxfield con las cartas disponibles en Kamikaze</p>
+        </header>
+
+        <div class="card" id="sheet-status">
+            <div class="status-row">
+                <div class="status-indicator loading" id="sheet-dot"></div>
+                <div>
+                    <p class="status-title">Google Sheets — Kamikaze</p>
+                    <p class="status-text" id="sheet-text">Cargando cartas...</p>
+                </div>
+            </div>
+            <button class="btn-outline" id="reload-sheet" onclick="loadSheet()" style="display:none;">Recargar</button>
+        </div>
+
+        <div class="card">
+            <h2>Enlace del mazo en Moxfield</h2>
+            <div class="input-row">
+                <input type="text" id="moxfield-url" placeholder="https://www.moxfield.com/decks/xxxxx" onkeypress="if(event.key==='Enter') compareDeck()">
+                <button class="btn-primary" id="compare-btn" onclick="compareDeck()" disabled>Comparar</button>
+            </div>
+            <div class="progress-container" id="compare-progress" style="display:none;">
+                <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+            <p class="status-message" id="progress-text">Introduce un enlace de Moxfield para empezar.</p>
+            <p class="error" id="error-text"></p>
+        </div>
+
+        <div id="results" style="display:none;">
+            <div class="summary-row">
+                <div class="summary-card total">
+                    <p class="summary-number" id="total-cards">0</p>
+                    <p class="summary-label">Total de cartas del mazo</p>
+                </div>
+                <div class="summary-card found">
+                    <p class="summary-number" id="found-cards">0</p>
+                    <p class="summary-label">Disponibles en Kamikaze</p>
+                </div>
+            </div>
+
+            <div class="tables-row">
+                <div class="table-card">
+                    <div class="table-header">
+                        <span class="badge found-badge">0 tipos</span>
+                        <span class="table-title found-title">Disponibles en Kamikaze</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Carta</th>
+                                    <th class="text-right">Cantidad</th>
+                                    <th class="text-right">Precio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="found-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
